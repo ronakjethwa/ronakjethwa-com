@@ -11,6 +11,8 @@ const {
   title,
   description = 'Ronak Jethwa — Staff Software Engineer, San Francisco.',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!DOCTYPE html>
@@ -22,7 +24,8 @@ const {
   <meta name="description" content={description}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
-  <meta property="og:url" content="https://ronakjethwa.com">
+  <meta property="og:url" content={canonical}>
+  <link rel="canonical" href={canonical}>
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico">
